@@ -53,6 +53,7 @@ const localStorageDefaults = {
 	'threadwatcher': settings.threadWatcher,
 	'sound': true,
 	'infinitescroll': true,
+	'vimkeys': false,
 	'threadwatcher-minimise': false,
 	'disableboardcss': false,
 	'tegakiwidth-setting': settings.tegakiWidth,

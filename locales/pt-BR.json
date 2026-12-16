@@ -1457,5 +1457,23 @@
   "Invalid auto bumplock time": "Tempo de auto bumplock inválido",
   "Invalid board defaults auto bumplock time": "Tempo de auto bumplock de tábua inválido",
   "Thread reached auto bumplock time limit": "Fio chegou a SAGE",
-  "Donor": "Ouro"
+  "Donor": "Ouro",
+  "catalog / index of the (selected) board": "catálogo / índice da tábua (selecionada)",
+  "first / last": "primeiro / último",
+  "VIM mode": "Navegação VIM",
+  "leave field / close reply box / clear": "sair do campo / fechar a caixa de resposta / limpar",
+  "left / right (catalog)": "esquerda / direita (catálogo)",
+  "next / previous": "seguinte / anterior",
+  "next / previous thread (index)": "fio seguinte / anterior (índice)",
+  "open thread / in new tab": "abrir fio / em novo separador",
+  "previous / next page (index)": "página anterior / seguinte (índice)",
+  "quote the selected post": "citar a publicação selecionada",
+  "reply box": "caixa de resposta",
+  "send the post (in the reply box)": "enviar a publicação (na caixa de resposta)",
+  "this help": "esta ajuda",
+  "up one level": "subir um nível",
+  "view the files of the post one by one": "ver os ficheiros da publicação um a um",
+  "filter (catalog)": "filtrar (catálogo)",
+  "all (overboard)": "tudo"
+}
 }

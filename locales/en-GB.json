@@ -1453,5 +1453,22 @@
 	"You can only own one board.": "You can only own one board.",
 	"Donors cannot transfer boards.": "Donors cannot transfer boards.",
 	"Infinite scroll": "Infinite scroll",
-  "Donor": "Donor"
+  "Donor": "Donor",
+  "catalog / index of the (selected) board": "catalog / index of the (selected) board",
+  "first / last": "first / last",
+  "VIM mode": "VIM mode",
+  "leave field / close reply box / clear": "leave field / close reply box / clear",
+  "left / right (catalog)": "left / right (catalog)",
+  "next / previous": "next / previous",
+  "next / previous thread (index)": "next / previous thread (index)",
+  "open thread / in new tab": "open thread / in new tab",
+  "previous / next page (index)": "previous / next page (index)",
+  "quote the selected post": "quote the selected post",
+  "reply box": "reply box",
+  "send the post (in the reply box)": "send the post (in the reply box)",
+  "this help": "this help",
+  "up one level": "up one level",
+  "view the files of the post one by one": "view the files of the post one by one",
+  "filter (catalog)": "filter (catalog)",
+  "all (overboard)": "all (overboard)"
 }
