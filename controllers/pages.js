@@ -23,7 +23,7 @@ const express  = require('express')
 	, { globalManageSettings, globalManageReports, globalManageBans, globalManageBoards, globalManageFilters, globalEditFilter, editNews, editAccount, editRole,
 		globalManageRecent, globalManageAccounts, globalManageNews, globalManageLogs, globalManageRoles } = require(__dirname+'/../models/pages/globalmanage/')
 	, { changePassword, blockBypass, home, register, login, create, myPermissions, sessions, setupTwoFactor,
-		board, catalog, banners, boardSettings, globalSettings, randombanner, news, captchaPage, overboard, overboardCatalog,
+		board, catalog, banners, boardSettings, globalSettings, randombanner, news, captchaPage, overboard, streamStatus, overboardCatalog,
 		captcha, thread, modlog, modloglist, account, boardlist, customPage, csrfPage, noncePage, faq, rules } = require(__dirname+'/../models/pages/')
 	, threadParamConverter = paramConverter({ processThreadIdParam: true })
 	, logParamConverter = paramConverter({ processDateParam: true })
@@ -50,6 +50,9 @@ router.get('/boards.(html|json)', boardlist);
 //overboard
 router.get('/overboard.(html|json)', overboard); //overboard
 router.get('/catalog.(html|json)', overboardCatalog); //overboard catalog view
+
+//livestream status
+router.get('/stream.json', streamStatus);
 
 //board pages
 router.get('/:board/:page(1[0-9]{1,}|[2-9][0-9]{0,}|index).(html|json)', Boards.exists, setBoardLanguage, board); //index
