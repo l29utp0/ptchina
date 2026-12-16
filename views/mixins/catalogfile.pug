@@ -1,7 +1,7 @@
 mixin catalogfile(postURL, post, file, small=false)
 	- const type = file.mimetype.split('/')[0]
 	.post-file-src
-		a(href=`${postURL}#${post.postId}`)
+		a(href=`${postURL}`)
 			if post.spoiler || file.spoiler
 				div.spoilerimg.catalog-thumb(class=(small?'small':''))
 			else if file.hasThumb

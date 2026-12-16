@@ -235,5 +235,22 @@
   "%s year ago",
   "%s year from now",
   "Infinite scroll",
-  "Sound notifications"
+  "Sound notifications",
+  "VIM mode",
+  "next / previous",
+  "left / right (catalog)",
+  "next / previous thread (index)",
+  "first / last",
+  "open thread / in new tab",
+  "reply box",
+  "quote the selected post",
+  "view the files of the post one by one",
+  "up one level",
+  "catalog / index of the (selected) board",
+  "previous / next page (index)",
+  "leave field / close reply box / clear",
+  "send the post (in the reply box)",
+  "this help",
+  "filter (catalog)",
+  "all (overboard)"
 ]

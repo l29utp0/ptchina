@@ -1,0 +1,255 @@
+:root {
+    color-scheme: dark;
+    --background-top: #150f11;
+    --background-rest: #150f11;
+    --navbar-color: #0f0a0c;
+    --post-color: #201619;
+    --post-outline-color: #39282e;
+    --label-color: #2a1d22;
+    --alt-label-color: #2a1d22;
+    --alt-font-color: #eee8ea;
+    --box-border-color: #39282e;
+    --darken: #ffffff0f;
+    --highlighted-post-color: #44242e;
+    --highlighted-post-outline-color: #7f4357;
+    --hr: #39282e;
+    --font-color: #eee8ea;
+    --board-title: #f47ba3;
+    --title-color: #f76e79;
+    --name-color: #f47ba3;
+    --subject-color: #f47ba3;
+    --capcode-color: #fb7474;
+    --link-color: #eee8ea;
+    --post-link-color: #f47ba3;
+    --link-hover: #fda5c3;
+    --greentext-color: #59cf63;
+    --pinktext-color: #f589da;
+    --dice-color: #f6bb55;
+    --accent-color: #f47ba3;
+    --on-accent: #1d0c12;
+    --input-borders: #573d46;
+    --input-color: #eee8ea;
+    --input-background: #0f0a0c;
+    --icon-color: invert(70%);
+    --faint: #ac919a;
+    --spoiler: #573d46;
+    --danger: #fb7474;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        color-scheme: light;
+        --background-top: #f7f3f4;
+        --background-rest: #f7f3f4;
+        --navbar-color: #f0eaec;
+        --post-color: #ffffff;
+        --post-outline-color: #e4d8dc;
+        --label-color: #f5f0f1;
+        --alt-label-color: #f5f0f1;
+        --alt-font-color: #26171c;
+        --box-border-color: #e4d8dc;
+        --darken: #1416280d;
+        --highlighted-post-color: #fce9ef;
+        --highlighted-post-outline-color: #e893b0;
+        --hr: #e4d8dc;
+        --font-color: #26171c;
+        --board-title: #cb104f;
+        --title-color: #cb0b1b;
+        --name-color: #cb104f;
+        --subject-color: #cb104f;
+        --capcode-color: #d10505;
+        --link-color: #26171c;
+        --post-link-color: #cb104f;
+        --link-hover: #ae043d;
+        --greentext-color: #1f6b25;
+        --pinktext-color: #c11095;
+        --dice-color: #915f08;
+        --accent-color: #cb104f;
+        --on-accent: #ffffff;
+        --input-borders: #d5c3c9;
+        --input-color: #26171c;
+        --input-background: #ffffff;
+        --icon-color: invert(35%);
+        --faint: #7a5c66;
+        --spoiler: #d5c3c9;
+        --danger: #d10505;
+    }
+}
+
+.board-title {
+    color: inherit;
+}
+
+a, a.post-name, a:visited {
+    text-decoration:none
+}
+
+a:hover {
+    text-decoration:underline
+}
+
+.post-message a:hover {
+    text-decoration:underline
+}
+
+#float .post-container, .post-container {
+    border-radius: 14px;
+    padding:12px 16px
+}
+
+table {
+    background: var(--post-color);
+    border-radius: 14px !important;
+    padding: 12px 16px
+}
+
+.post-container::before {
+    content: "...";
+    margin-left: -2.5rem;
+    color: var(--faint)
+}
+
+.post-container.op {
+    margin-left:0
+}
+
+.post-container.op .post-info, .post-info {
+    background: 0 0;
+    border:none
+}
+
+.post-name {
+    font-weight:620
+}
+
+.footer, .post-date, .post-file-info, .post-links, .replies {
+    color:var(--faint)
+}
+
+#livetext, #postform, #tegakiwindow, #threadstats, #threadwatcher, .bottom-reply, .box-wrap, .catalog-tile, .collapse, .floatactions[open], .modal, .pages, .stickynav {
+    border-radius:10px
+}
+
+.board-banner, .catalog-thumb, .file-thumb {
+    border-radius: 6px;
+    box-shadow:none
+}
+
+.navbar {
+    box-shadow: none;
+    background:var(--background-rest)
+}
+
+th {
+    background:0 0
+}
+
+.postform-style, input, select, textarea {
+    border-radius:6px
+}
+
+a.button, input[type=submit] {
+    background: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    color: var(--on-accent);
+    font-weight:620
+}
+
+a.button {
+    -webkit-appearance: none;
+    appearance: none;
+    padding:2px 10px
+}
+
+a.button:hover {
+    color: var(--on-accent) !important;
+    text-decoration:none
+}
+
+.label, .rlabel {
+    border-radius:6px
+}
+
+.spoiler {
+    background: var(--spoiler);
+    color: var(--spoiler);
+    border-radius:4px
+}
+
+.spoiler:not(:hover) * {
+    color: var(--spoiler);
+    background:var(--spoiler) !important
+}
+
+.spoiler:hover, .spoiler:hover a {
+    color:var(--font-color)
+}
+
+.required {
+    color:var(--danger)
+}
+
+.ban {
+    color:var(--danger)
+}
+
+.expand-omitted, .postmenu {
+    border:1px solid var(--post-outline-color)
+}
+
+.expand-omitted {
+    border-radius:6px
+}
+
+.post-check {
+    top:0
+}
+
+.post-info .post-check {
+    opacity: 0;
+    margin-right: -1em;
+    transition: opacity .1s, margin-right .1s
+}
+
+.post-info label:hover .post-check,
+.post-info .post-check:checked,
+.post-info .post-check:focus-visible {
+    opacity: 1;
+    margin-right: unset
+}
+
+@media only screen and (max-width: 600px) {
+    .post-container::before {
+        content: ""
+    }
+
+    .collapse.no-decoration.post-button, .thread.bottom-reply.no-decoration.post-button {
+        border: 1px solid var(--post-outline-color);
+        background:var(--post-color)
+    }
+}
+
+#postform-dragHandle, #tegakiwindow-dragHandle, #threadwatcher-dragHandle {
+    background:0 0
+}
+
+#postform {
+    border: 1px solid var(--post-outline-color);
+    padding:5px
+}
+
+#navbar-restore {
+    border-radius:10px
+}
+
+.replies a {
+    color: var(--post-link-color)
+}
+
+.expand-omitted {
+    background: transparent
+}
+
+.post-container.marked::after {
+    color: var(--danger);
+}

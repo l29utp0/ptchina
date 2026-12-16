@@ -30,5 +30,6 @@ module.exports = {
 	overboard: require(__dirname+'/overboard.js'),
 	overboardCatalog: require(__dirname+'/overboardcatalog.js'),
 	faq: require(__dirname+'/faq.js'),
-	rules: require(__dirname+'/rules.js'),
+	rules: require(__dirname + '/rules.js'),
+	streamStatus: require(__dirname+'/streamstatus.js'),
 };

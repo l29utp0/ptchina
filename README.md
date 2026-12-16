@@ -1,5 +1,5 @@
 # ptchina
-Website: https://ptchan.org/
+Website: https://ptch.net/
 
 API documentation: [fatchan/jschan-docs](https://gitgud.io/fatchan/jschan-docs/) - Gitgud pages link: http://fatchan.gitgud.site/jschan-docs/#introduction
 

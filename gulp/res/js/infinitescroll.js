@@ -294,14 +294,14 @@
 				const pages = threadsContainer.querySelector('nav.pages');
 
 				// Insert new threads and initialize their functionality
+				const referenceNode = pages || bottomPages; // null means append
+
 				newThreads.forEach((thread) => {
 					const clone = thread.cloneNode(true);
-					const referenceNode = pages || bottomPages;
-					if (referenceNode && referenceNode.parentNode === threadsContainer) {
-						threadsContainer.insertBefore(clone, referenceNode);
-					} else {
-						threadsContainer.appendChild(clone);
-					}
+					const hr = document.createElement('hr');
+					hr.setAttribute('size', '1');
+					threadsContainer.insertBefore(clone, referenceNode);
+					threadsContainer.insertBefore(hr, referenceNode);
 
 					// Initialize expand-omitted buttons for the new thread
 					const expandButtons = clone.getElementsByClassName('expand-omitted');
@@ -333,10 +333,6 @@
 						window.dispatchEvent(postEvent);
 					});
 				});
-
-				const hr = document.createElement('hr');
-				hr.setAttribute('size', '1');
-				threadsContainer.insertBefore(hr, pages || bottomPages);
 
 				config.loadedPages.add(nextPage);
 				config.currentPage = nextPage;

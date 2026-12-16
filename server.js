@@ -43,6 +43,7 @@ const config = require(__dirname+'/lib/misc/config.js')
 
 	// Add this before other middleware that parses request bodies
 	app.use('/forms/webhook/stripe', express.raw({ type: 'application/json' }));
+	app.use('/forms/webhook/stream', express.raw({ type: 'application/json' }));
 
 	// disable useless express header
 	app.disable('x-powered-by');
@@ -124,7 +125,11 @@ const config = require(__dirname+'/lib/misc/config.js')
 	//stripe webhook
 	const stripeHandlers = require(__dirname+'/lib/stripe/stripe.js');
 
-	app.post('/forms/webhook/stripe', express.raw({ type: 'application/json' }), stripeHandlers.handleWebhookRoute);
+ 	app.post('/forms/webhook/stripe', express.raw({ type: 'application/json' }), stripeHandlers.handleWebhookRoute);
+
+ 	//stream start/stop webhook
+	const streamHandlers = require(__dirname+'/lib/stream/stream.js');
+	app.post('/forms/webhook/stream', express.raw({ type: 'application/json' }), streamHandlers.handleWebhookRoute);
 
 	//referer check middleware
 	const referrerCheck = require(__dirname+'/lib/middleware/misc/referrercheck.js');

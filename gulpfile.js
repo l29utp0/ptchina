@@ -616,6 +616,8 @@ const extraLocals = ${JSON.stringify({ meta: config.get.meta, reverseImageLinksU
 		`!${paths.scripts.src}/renderweb3.js`,
 		`!${paths.scripts.src}/typingindicator.js`,
 		`!${paths.scripts.src}/navbarcollapse.js`,
+		`!${paths.scripts.src}/livestream.js`,
+		`!${paths.scripts.src}/threadposition.js`,
 	])
 		.pipe(concat('all.js'))
 		.pipe(uglify({compress:true}))
@@ -646,6 +648,8 @@ const extraLocals = ${JSON.stringify({ meta: config.get.meta, reverseImageLinksU
 		`${paths.scripts.src}/renderweb3.js`,
 		`${paths.scripts.src}/typingindicator.js`,
 		`${paths.scripts.src}/navbarcollapse.js`,
+		`${paths.scripts.src}/livestream.js`,
+		`${paths.scripts.src}/threadposition.js`,
 	])
 		.pipe(concat('render.js'))
 		.pipe(uglify({compress:true}))

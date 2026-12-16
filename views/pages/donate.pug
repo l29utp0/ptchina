@@ -15,6 +15,7 @@ block content
 				td.post-message
 					ul
 						li Doação única, sem mensalidades.
+						li Conseguires falar com a @marta.
 						li Poder criar 1 (uma) tábua com todas as opções de administração que daí advêm.
 						li Limite de carregamentos de 100MB.
 						li Carregar ficheiros através de TOR/VPN.
@@ -41,7 +42,7 @@ block content
 					.form-wrapper.flex-center.mt-10
 						form.donate-form(action='/forms/donate', method='POST', target="_blank")
 							input(type='hidden' name='_csrf' value=csrf)
-							input(type='submit' value=__('Doar €20'))
+							input(type='submit' value=__('Doar €18'))
 
 					small
 						p * o processamento da doação é feito pela Stripe e a atualização da conta é automática.
@@ -49,7 +50,7 @@ block content
 						p * tábuas criadas continuam a estar sujeitas às
 							|
 							|
-							a(href='https://ptchan.org/rules.html') regras globais
+							a(href='/rules.html') regras globais
 							| .
 					small
 						p * guarda os dados da tua conta.
