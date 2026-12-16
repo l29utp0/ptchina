@@ -86,7 +86,7 @@ main.minimal {
     );
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent;
+    color: transparent!important;
     animation: rainbow-anim 10s linear infinite;
     background-size: 400% 100%;
     text-shadow: #00000050 0px 0px 1px;
@@ -1008,7 +1008,6 @@ img {
 
 .post-file-src {
     justify-content: center;
-    display: flex;
     image-orientation: from-image;
     position: relative;
     flex-direction: column;
@@ -4047,13 +4046,11 @@ body {
         border-top: 1px solid var(--darken);
         width: 100px;
     }
+
     .navbar-top .nav-item:nth-of-type(2)::before {
-        content: "🔴 ";
-    }
-    .navbar-top .nav-item:nth-of-type(3)::before {
         content: "⭐ ";
     }
-    .navbar-top .nav-item:nth-of-type(3) {
+    .navbar-top .nav-item:nth-of-type(2) {
         border-bottom: 1px solid var(--darken);
         width: 100px;
     }
@@ -4330,4 +4327,426 @@ main.navbar-collapsed {
 	}
 	.board-catalog .board-desc {
 	}
+}
+
+.post-container[data-tripcode="!!TwSgGGNQc="] .flag {
+  display:none;
+}
+
+/* ===== Account page ===== */
+.container:has(> form[action="/forms/logout"]) {
+    h4 {
+        margin: 12px 0 8px;
+        font-size: 13px;
+    }
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0 0 12px;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 0;
+    }
+
+    li a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-width: 105px;
+        min-height: 34px;
+        padding: 0 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--font-color);
+        background: var(--post-color);
+        border: 1px solid var(--post-outline-color);
+        border-radius: 7px;
+        text-decoration: none;
+    }
+
+    li a:hover {
+        color: var(--font-color) !important;
+        background: var(--highlighted-post-color);
+        border-color: var(--accent-color);
+        text-decoration: none;
+    }
+
+    li:has(a[href$="/manage/index.html"]) {
+        width: 100%;
+        margin-bottom: 6px;
+        column-gap: 0;
+
+        > a:not(:first-child) {
+            margin-right: 6px;
+        }
+
+        > a:first-child {
+            width: 105px;
+            margin-right: calc(100% - 105px);
+            color: var(--on-accent, #fff);
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        > a:first-child:hover {
+            color: var(--on-accent, #fff) !important;
+            background: var(--accent-color);
+        }
+    }
+
+    input[type=submit] {
+        min-height: 32px;
+        padding: 0 16px;
+        font-size: 12px;
+        border-radius: 7px;
+    }
+
+    form[action="/forms/deleteaccount"] input[type=submit] {
+        background: var(--danger, #d33);
+        border-color: var(--danger, #d33);
+    }
+}
+
+/* ===== All board management pages (skips pages that list posts) ===== */
+.container:has(> nav.pages > a[href="custompages.html"]):not(:has(.post-container)) {
+    h4:not(.board-description) {
+        margin: 12px 0 8px;
+        font-size: 13px;
+    }
+
+    .form-post {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .form-post:has(table, .catalog) {
+        max-width: 100%;
+    }
+
+    .row {
+        gap: 4px;
+        margin-bottom: 4px;
+    }
+
+    .label {
+        flex: 0 0 210px;
+        box-sizing: border-box;
+        min-height: 32px;
+        margin: 0;
+        padding: 4px 10px;
+        border-radius: 7px;
+        font-size: 12px;
+    }
+
+    input[type=text],
+    input[type=number],
+    select,
+    textarea,
+    .postform-style {
+        box-sizing: border-box;
+        min-width: 0;
+        min-height: 32px;
+        padding: 0 8px;
+        font-size: 12px;
+        border-radius: 7px;
+    }
+
+    textarea {
+        min-height: 75px;
+        padding: 6px 8px;
+    }
+
+    input[type=checkbox] {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+        top: 2px;
+    }
+
+    input[type=submit] {
+        flex-grow: 0;
+        align-self: flex-start;
+        min-width: 140px;
+        min-height: 34px;
+        padding: 0 16px;
+        font-size: 12px;
+        border-radius: 7px;
+    }
+
+    form[action*="/delete"] input[type=submit] {
+        background: var(--danger, #d33);
+        border-color: var(--danger, #d33);
+    }
+
+    /* tables: filters, logs, pages, staff */
+    .table-container {
+        box-sizing: border-box;
+        width: 100%;
+        margin: 8px 0;
+        overflow-x: auto;
+        flex-direction: initial;
+    }
+
+    table {
+        padding: 4px;
+        border-radius: 7px !important;
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 6px 8px;
+    }
+
+    td :is(input[type=text], select, textarea) {
+        width: 100%;
+    }
+
+    /* small buttons inside tables */
+    td a,
+    th a[href*="editcustompage"] {
+        display: inline-flex;
+        justify-content: center;
+        min-width: 28px;
+        min-height: 26px;
+        padding: 0 8px;
+        box-sizing: border-box;
+        background: var(--post-color);
+        border-radius: 7px;
+        text-decoration: none;
+    }
+
+    td a:hover,
+    th a[href*="editcustompage"]:hover {
+        border-color: var(--accent-color);
+        text-decoration: none;
+    }
+
+    /* flags and assets */
+    .catalog {
+        justify-content: flex-start;
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    .asset-check {
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        min-width: 90px;
+        padding: 8px;
+        background: var(--post-color);
+        border: 1px solid var(--post-outline-color);
+        border-radius: 7px;
+        cursor: pointer;
+    }
+
+    .asset-check:has(input:checked) {
+        border-color: var(--accent-color);
+        background: var(--highlighted-post-color);
+    }
+
+    .asset-check img {
+        margin: 0;
+    }
+
+    /* settings tabs */
+    .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 6px;
+    }
+
+    .tabs li a {
+        display: flex;
+        align-items: center;
+        min-height: 32px;
+        margin: 0;
+        padding: 0 14px;
+        left: 0;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid var(--post-outline-color);
+        border-radius: 7px;
+    }
+
+    #tab-1:not(:target):not(:has(:target)) a[href="#tab-1"],
+    #tab-1:target a[href="#tab-1"],
+    #tab-2:target a[href="#tab-2"],
+    #tab-3:target a[href="#tab-3"],
+    #tab-4:target a[href="#tab-4"],
+    #tab-5:target a[href="#tab-5"] {
+        color: var(--on-accent, #fff) !important;
+        background: var(--accent-color);
+        border-color: var(--accent-color);
+    }
+
+    .box-wrap,
+    .box-wrap .col {
+        border-radius: 7px;
+    }
+
+    @media (max-width: 600px) {
+        .label {
+            flex-basis: 40%;
+        }
+
+        .horscroll table {
+            min-width: 800px;
+        }
+    }
+}
+
+/* ===== Donate page ===== */
+.container:has(.donate-form) {
+    table {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 620px;
+        padding: 4px;
+        border-radius: 7px !important;
+        font-size: 11pt;
+    }
+
+    th {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    td {
+        padding: 8px 12px;
+    }
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        padding: 7px 10px;
+        background: var(--background-rest);
+        border: 1px solid var(--post-outline-color);
+        border-radius: 7px;
+    }
+
+    .mono {
+        margin: 0 2px;
+        padding: 1px 5px;
+        border-radius: 4px;
+    }
+
+    .donate-form input[type=submit] {
+        min-width: 180px;
+        min-height: 34px;
+        padding: 0 16px;
+        font-size: 11pt;
+        font-weight: 600;
+        border-radius: 7px;
+    }
+}
+
+/* ===== Login and register pages ===== */
+.container:has(form:is([action="/forms/login"], [action="/forms/register"], [action="/forms/create"], [action="/forms/changepassword"])) {
+    .form-wrapper .form-wrapper {
+        align-self: stretch;
+    }
+
+    .form-post {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .row {
+        gap: 4px;
+        margin-bottom: 4px;
+    }
+
+    .row > .label {
+        flex: 0 0 100px;
+        box-sizing: border-box;
+        min-height: 32px;
+        margin: 0;
+        padding: 4px 10px;
+        border-radius: 7px;
+        font-size: 12px;
+    }
+
+    .row > input {
+        box-sizing: border-box;
+        min-width: 0;
+        min-height: 32px;
+        padding: 0 8px;
+        font-size: 12px;
+        border-radius: 7px;
+    }
+
+    /* captcha box */
+    .row.label {
+        align-items: center;
+        padding: 10px;
+        border-radius: 7px;
+        font-size: 12px;
+    }
+
+    input[type=submit] {
+        min-height: 34px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 7px;
+    }
+
+    /* links under the form */
+    .text-center p:has(a) {
+        display: inline-block;
+        margin: 3px;
+    }
+
+    .text-center a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-width: 140px;
+        min-height: 34px;
+        padding: 0 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--font-color);
+        background: var(--post-color);
+        border: 1px solid var(--post-outline-color);
+        border-radius: 7px;
+        text-decoration: none;
+    }
+
+    .text-center a:hover {
+        color: var(--font-color) !important;
+        background: var(--highlighted-post-color);
+        border-color: var(--accent-color);
+        text-decoration: none;
+    }
+}
+
+.container:has(> nav.pages > a.bold[href="bans.html"]) .label {
+    flex: none;
+}
+
+@media only screen and (min-width: 601px) {
+    .thread .post-container:not(.op) {
+        max-width: calc(100% - 35px);
+    }
 }
