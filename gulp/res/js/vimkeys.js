@@ -75,7 +75,7 @@
 				}
 			}
 			#vim-help {
-				position: fixed; left: 10px; bottom: 10px; z-index: 1000;
+				position: fixed; right: 10px; bottom: 10px; z-index: 1000;
 				box-sizing: border-box; padding: 8px 12px; font-size: 13px; line-height: 1.6;
 				background: var(--post-color); color: var(--font-color);
 				border: 1px solid var(--post-outline-color); border-radius: 10px;
